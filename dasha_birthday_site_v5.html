@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff2f3">
+  <title>С днём рождения, Даша! ♡</title>
+  <style>
+    :root {
+      --pink: #e9aeb8;
+      --pink-dark: #bd7888;
+      --rose: #f8dfe2;
+      --cream: #fff9f4;
+      --ink: #79545c;
+      --muted: #a78388;
+      --shadow: 0 18px 55px rgba(174, 116, 130, .15);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      color-scheme: light;
+      forced-color-adjust: none;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 22%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+        linear-gradient(145deg, #fff8f3 0%, #fff0f2 48%, #fce9ee 100%);
+      background-size: 90px 90px, 110px 110px, auto;
+    }
+    body::before, body::after {
+      content: "✿";
+      position: fixed;
+      z-index: -1;
+      color: rgba(218, 153, 166, .16);
+      font-size: 180px;
+      pointer-events: none;
+      animation: slowTurn 28s linear infinite;
+    }
+    body::before { top: 7%; left: -55px; }
+    body::after { content: "♡"; bottom: 0; right: -28px; animation-direction: reverse; }
+    body::marker { content: ""; }
+    body .ambient-glow {
+      position: fixed;
+      width: 38vw;
+      height: 38vw;
+      min-width: 220px;
+      min-height: 220px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(55px);
+      opacity: .22;
+      background: #f2b9c5;
+      animation: glowDrift 16s ease-in-out infinite alternate;
+    }
+    body .ambient-glow.one { top: 4%; left: -12%; }
+    body .ambient-glow.two {
+      right: -13%;
+      bottom: 2%;
+      background: #f8d8bd;
+      animation-delay: -7s;
+    }
+    .page {
+      width: min(100% - 32px, 850px);
+      margin: 0 auto;
+      padding: 54px 0 42px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 11px;
+      color: #c18b96;
+      margin: 0 0 17px;
+      animation: fadeUp .8s both;
+    }
+    .hero { text-align: center; position: relative; }
+    .portrait-wrap {
+      width: 230px; height: 210px;
+      margin: 0 auto 20px;
+      position: relative;
+      animation: float 4.5s ease-in-out infinite, fadeUp .9s both;
+    }
+    .portrait-wrap::before, .portrait-wrap::after {
+      content: "✦";
+      position: absolute;
+      color: #d99aa7;
+      font-size: 27px;
+      animation: twinkle 2.2s ease-in-out infinite;
+    }
+    .portrait-wrap::before { top: 8px; right: -13px; }
+    .portrait-wrap::after { bottom: 12px; left: -17px; animation-delay: .8s; }
+    .portrait {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 13px rgba(174, 116, 130, .13));
+    }
+    .image-empty { visibility: hidden; }
+    h1 {
+      margin: 0;
+      color: #b96f80;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 8vw, 66px);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      animation: fadeUp .9s .12s both;
+    }
+    .subtitle {
+      color: #b48b91;
+      font-size: 14px;
+      margin: 12px 0 0;
+      animation: fadeUp .9s .22s both;
+    }
+    .letter {
+      width: min(100%, 650px);
+      min-height: 185px;
+      margin: 34px auto 27px;
+      padding: 30px clamp(20px, 6vw, 48px);
+      border: 1px solid rgba(226, 177, 185, .55);
+      border-radius: 25px;
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--shadow);
+      position: relative;
+      animation: fadeUp 1s .28s both;
+    }
+    .letter::before {
+      content: "❀";
+      position: absolute;
+      top: -19px; left: 25px;
+      color: #d99daa; background: #fff7f5;
+      padding: 0 8px; font-size: 25px;
+    }
+    .letter p {
+      white-space: pre-wrap;
+      line-height: 1.85;
+      font-size: 16px;
+      margin: 0;
+      text-align: center;
+    }
+    /* Чибики теперь находятся на заднем плане всей страницы */
+    .little-gallery {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      margin: 0;
+    }
+    .chibi {
+      position: absolute;
+      width: clamp(88px, 13vw, 170px);
+      height: clamp(88px, 13vw, 170px);
+      border: 0;
+      border-radius: 0;
+      object-fit: contain;
+      background: transparent;
+      box-shadow: none;
+      opacity: .43;
+      filter: drop-shadow(0 10px 16px rgba(174, 116, 130, .16));
+      animation: backgroundFloat 9s ease-in-out infinite;
+    }
+    .chibi:nth-child(1) { left: 3%; top: 17%; animation-delay: -1s; rotate: -12deg; }
+    .chibi:nth-child(2) { right: 4%; top: 21%; animation-delay: -4s; rotate: 10deg; }
+    .chibi:nth-child(3) { left: 7%; bottom: 9%; animation-delay: -6s; rotate: 8deg; }
+    .chibi:nth-child(4) { right: 6%; bottom: 8%; animation-delay: -2.5s; rotate: -9deg; }
+    .gift-area { text-align: center; margin: 20px 0 18px; }
+    .gift-button {
+      border: 0;
+      cursor: pointer;
+      padding: 16px 29px;
+      border-radius: 999px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      background: linear-gradient(135deg, #e9aeb8, #cf8797);
+      box-shadow: 0 10px 24px rgba(190, 117, 135, .28);
+      transition: transform .22s, box-shadow .22s, filter .22s;
+      animation: fadeUp 1s .38s both;
+    }
+    .gift-button:hover { transform: translateY(-4px); box-shadow: 0 15px 28px rgba(190,117,135,.34); filter: saturate(1.08); }
+    .gift-button:active { transform: translateY(-1px) scale(.98); }
+    .gift-note { font-size: 12px; color: #b9959a; margin-top: 12px; }
+    footer { text-align: center; color: #bd9ba0; font-size: 12px; margin-top: 38px; }
+    .floating-chibi {
+      position: fixed;
+      width: 75px; height: 75px;
+      object-fit: contain;
+      border-radius: 0; border: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 7px 10px rgba(174,116,130,.12));
+      opacity: .92;
+      pointer-events: none;
+      animation: drift 6s ease-in-out infinite;
+    }
+    .float-left { left: max(12px, calc((100vw - 1050px)/2)); top: 47%; transform: rotate(-9deg); }
+    .float-right { right: max(12px, calc((100vw - 1050px)/2)); top: 30%; transform: rotate(8deg); animation-delay: -2s; }
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 5;
+      color: #d99daa;
+      animation: sparkleUp 1.5s ease-out forwards;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 20;
+      background: rgba(92, 62, 70, .25);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(7px);
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn .25s both; }
+    .modal {
+      width: min(100%, 430px);
+      background: #fffaf8;
+      border: 1px solid #f0d4d8;
+      border-radius: 27px;
+      padding: 30px 25px 25px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(100, 61, 73, .22);
+      position: relative;
+      animation: pop .35s both;
+    }
+    .modal h2 {
+      color: #b96f80; font: 500 31px Georgia, serif;
+      margin: 8px 0 10px;
+    }
+    .modal p { color: #98747b; font-size: 14px; line-height: 1.65; }
+    .message-input {
+      display: block;
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      text-align: left;
+      background: #fff0f2;
+      border: 1px dashed #e4b2bc;
+      padding: 15px;
+      border-radius: 15px;
+      color: #805d65;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 18px 0 10px;
+      outline: none;
+    }
+    .message-input:focus { border-style: solid; border-color: #cf8797; box-shadow: 0 0 0 3px rgba(216,148,162,.13); }
+    .send-button, .close-button {
+      border: 0; cursor: pointer; border-radius: 999px;
+      padding: 11px 18px; font-weight: 700; font-size: 13px;
+    }
+    .send-button { color: white; background: #d894a2; }
+    .close-button { color: #a57982; background: #f8e7e9; margin-left: 7px; }
+    .small-hint { margin: 12px 0 0 !important; font-size: 12px !important; color: #b18d94 !important; }
+    .modal-chibi { width: 100px; height: 100px; border-radius: 0; object-fit: contain; border: 0; box-shadow: none; filter: drop-shadow(0 6px 10px rgba(174,116,130,.12)); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pop { from { opacity: 0; transform: scale(.92) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+    @keyframes backgroundFloat {
+      0%,100% { translate: 0 0; scale: 1; }
+      30% { translate: 10px -18px; scale: 1.04; }
+      65% { translate: -8px 12px; scale: .97; }
+    }
+    @keyframes glowDrift {
+      from { transform: translate3d(0, 0, 0) scale(.92); }
+      to { transform: translate3d(8vw, 5vh, 0) scale(1.13); }
+    }
+    @keyframes drift { 0%,100% { translate: 0 0; } 50% { translate: 0 -13px; } }
+    @keyframes twinkle { 0%,100% { opacity: .45; scale: .8; } 50% { opacity: 1; scale: 1.15; } }
+    @keyframes slowTurn { to { rotate: 360deg; } }
+    @keyframes sparkleUp { 0% { opacity: 0; transform: translateY(8px) scale(.5) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-65px) scale(1.3) rotate(35deg); } }
+    @media (max-width: 700px) {
+      .page { padding-top: 38px; }
+      .portrait-wrap { width: 205px; height: 185px; }
+      .floating-chibi { width: 55px; height: 55px; opacity: .45; }
+      .chibi { width: 88px; height: 88px; opacity: .30; }
+      .chibi:nth-child(1) { left: -14px; top: 16%; }
+      .chibi:nth-child(2) { right: -14px; top: 25%; }
+      .chibi:nth-child(3) { left: -12px; bottom: 7%; }
+      .chibi:nth-child(4) { right: -12px; bottom: 6%; }
+      .float-left { top: 67%; left: 5px; }
+      .float-right { top: 20%; right: 5px; }
+      .letter { margin-top: 29px; }
+    }
+    @media (forced-colors: active) {
+      body, .letter, .modal, .payment-details { forced-color-adjust: none; }
+      body { background: linear-gradient(145deg, #fff8f3 0%, #fff0f2 48%, #fce9ee 100%); color: #79545c; }
+      h1, .modal h2 { color: #b96f80; }
+      .letter { background: rgba(255,255,255,.85); border-color: #e2b1b9; }
+      .gift-button, .copy-button { background: #d894a2; color: #fff; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow one" aria-hidden="true"></div>
+  <div class="ambient-glow two" aria-hidden="true"></div>
+  <main class="page">
+    <p class="eyebrow">a little birthday surprise</p>
+    <section class="hero">
+      <div class="portrait-wrap">
+        <img class="portrait" id="mainChibi" alt="Чибик Даши">
+      </div>
+      <h1>С будущим днём рождения!</h1>
+      <p class="subtitle">Сегодня твой день, Даша ♡</p>
+    </section>
+
+    <section class="letter" aria-label="Поздравление">
+      <p id="greeting"></p>
+    </section>
+
+    <div class="little-gallery" aria-label="Чибики Даши">
+      <img class="chibi" id="gallery1" alt="Чибик Даши">
+      <img class="chibi" id="gallery2" alt="Чибик Даши">
+      <img class="chibi" id="gallery3" alt="Чибик Даши">
+      <img class="chibi" id="gallery4" alt="Чибик Даши">
+    </div>
+
+    <section class="gift-area">
+      <button class="gift-button" id="giftButton">Получить подарок 🎁</button>
+      <p class="gift-note">Маленький сюрприз для тебя как и договаривались</p>
+    </section>
+
+    <footer></footer>
+  </main>
+
+  <div class="modal-backdrop" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <img class="modal-chibi" id="modalChibi" alt="Чибик Даши">
+      <h2 id="modalTitle">Твой подарок ♡</h2>
+      <p id="giftMessage"></p>
+      <textarea class="message-input" id="telegramMessage" placeholder="Скинь карточку сюды либо напиши если тебе нужна наличка..." aria-label="Сообщение для Telegram"></textarea>
+      <button class="send-button" id="sendTelegramButton">Перейти в наш чат ♡</button>
+      <p class="small-hint">Не парься, тебя просто перекинет в наш чат Telegram. Сообщение будет уже подготовлено — останется только нажать «Отправить».</p>
+      <button class="close-button" id="closeButton">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    /*
+      НАСТРОЙКИ — меняй только этот блок.
+      Для изображений вставляй прямые ссылки на картинки (URL).
+      Можно использовать ссылки на загруженные изображения с доступом по ссылке.
+    */
+    const CONFIG = {
+      name: "Даша",
+
+      // Главный чибик в круглой рамке
+      mainImage: "img/1796477986312.png",
+
+      // Дополнительные чибики: можно указать от 1 до 6 ссылок
+      chibis: [
+        "img/1796477908977.png",
+        "img/1796478044490.png",
+        "img/1796478255664.png",
+        "img/1796478564029.png"
+      ],
+
+      // Напиши здесь своё поздравление. Переносы строк сохраняются.
+      greeting: `Знаешь, всё-таки мы знакомы уже не первый день, и мне бы хотелось сказать нечто большее, чем просто пожелать счастья, здоровья и исполнения желаний.
+Наверное, начну с того, за что я тебе действительно благодарен.
+Когда я переехал на новое место, многое вокруг было для меня непривычным. Новые люди, новые обстоятельства, совершенно другая обстановка. И, признаться, первое время мне было не так просто ко всему этому привыкнуть.
+Я не всегда был уверен в себе, мог запинаться, теряться в разговоре, не знать, что ответить, стесняться каких-то совершенно обычных вещей. Иногда мне даже казалось, что я выгляжу довольно нелепо со стороны.
+Но знаешь, что я особенно ценю в тебе?
+Я ни разу не почувствовал, что за всё это меня осуждают. Наоборот, от тебя всегда исходило какое-то спокойное понимание. Будто негласное "тише, я всё понимаю". Ты могла подсказать, показать, помочь освоиться, а иногда просто своим присутствием сделать очередной день чуточку проще.
+И возможно для тебя многие из этих моментов были совершенно обычными, но для меня они значили гораздо больше.
+Отдельно я вспоминаю наши разговоры на лавочке. Те самые моменты, когда мы могли просто сидеть и говорить о вещах, которыми не всегда делишься с окружающими. О семейных проблемах, переживаниях, родителях, отцах и обо всём том, что порой остаётся где-то глубоко внутри.
+Мне кажется, именно такие разговоры позволяют узнать человека немного с другой стороны. И я рад, что у нас были моменты, когда мы могли не притворяться, не подбирать какие-то правильные слова, а просто говорить о том, что действительно волнует.
+А ещё нельзя не вспомнить зал. Ахах, кто бы мог подумать, что однажды я начну ходить туда под твоим предлогом. Но в итоге это стало ещё одной важной частью моего времени.
+Ты постоянно ставила меня в какие-то новые ситуации, проверяла, показывала разные вещи и многому меня научила. Особенно это касается тренировок и техники выполнения упражнений. И я действительно благодарен тебе за это.
+Более того, благодаря тебе я познакомился с человеком, с которым общаюсь по сей день. Думаю, ты помнишь, как я проводил с ним время ещё тогда, в зале. Забавно осознавать, что одно знакомство в итоге привело к другому, и теперь в моей жизни есть ещё один хороший друг.
+Мне было приятно видеть тебя практически каждый день в зале. Даже обычные перерывы между подходами становились чем-то интересным, потому что всегда находилась какая-нибудь тема для разговора. Мы могли обсуждать совершенно разные вещи, перескакивать с одного на другое, смеяться или просто делиться новостями.
+И, кстати, обещаю, что я ещё вернусь в зал! Просто сначала нужно разобраться со всеми учебными приключениями. Ахах, так что считай, что это не прощание, а небольшая пауза.
+И сейчас, когда вспоминаю всё это, понимаю, что ценность таких моментов далеко не всегда осознаёшь непосредственно тогда, когда они происходят.
+Я благодарен тебе не просто за знакомство или проведённое вместе время, а за то, какой ты оказалась частью моего нового этапа жизни.
+За терпение, понимание, советы, новые впечатления и даже за те маленькие вещи, которые, возможно, ты сама давно забыла.
+И мне действительно приятно, что за этот год у нас получилось сохранить нашу дружбу.
+А теперь немного о том, чего я хочу пожелать тебе.
+Прежде всего, хочу пожелать тебе побольше спокойствия и уверенности в себе. Чтобы ты не сомневалась в собственных силах, не обесценивала свои достижения и помнила, что далеко не всё в жизни должно получаться с первого раза.
+Желаю тебе встретить ещё много хороших людей, которые будут понимать тебя так же, как ты умеешь понимать других. Чтобы рядом всегда были те, с кем можно и посмеяться до слёз, и поговорить о чём-то действительно важном.
+Пусть у тебя получается всё, к чему ты стремишься. Пусть будет больше возможностей, интересных событий, приятных неожиданностей и моментов, которые захочется сохранить в памяти надолго.
+И самое главное — не забывай уделять время себе, своим желаниям и тому, что действительно делает тебя счастливой. Не позволяй повседневным заботам затмевать всё хорошее, что есть вокруг.
+Спасибо тебе за этот год, за все разговоры, воспоминания и за то, что однажды наши дороги пересеклись.
+С днём рождения, Даш! Пусть впереди будет ещё много историй, которые однажды мы сможем с улыбкой вспомнить. ❤️`,
+
+      // Текст над полем сообщения
+      giftMessage: "Оставь мне небольшое сообщение — оно откроется в нашем Telegram-чате ♡",
+
+      // Telegram username получателя (без символа @)
+      telegramUsername: "Rega225"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const usable = (value) => value && !value.startsWith("ВСТАВЬ_") && !value.startsWith("ЗДЕСЬ БУДЕТ");
+
+    function setImage(id, url, fallbackIndex = 0) {
+      const img = $(id);
+      if (usable(url)) {
+        img.src = url;
+        img.alt = "Чибик Даши";
+        img.classList.remove("image-empty");
+        img.onerror = () => {
+          img.removeAttribute("src");
+          img.alt = "";
+          img.classList.add("image-empty");
+        };
+      } else {
+        img.removeAttribute("src");
+        img.alt = "";
+        img.classList.add("image-empty");
+      }
+    }
+
+    setImage("mainChibi", CONFIG.mainImage);
+    const pics = CONFIG.chibis.filter(usable);
+    ["gallery1", "gallery2", "gallery3", "gallery4"].forEach((id, i) => {
+      setImage(id, pics[i % Math.max(pics.length, 1)], i);
+    });
+    setImage("modalChibi", pics[2] || CONFIG.mainImage, 2);
+
+    $("greeting").textContent = CONFIG.greeting;
+    $("giftMessage").textContent = CONFIG.giftMessage;
+    document.title = `С днём рождения, ${CONFIG.name}! ♡`;
+
+    const modal = $("giftModal");
+    $("giftButton").addEventListener("click", () => modal.classList.add("open"));
+    $("closeButton").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") modal.classList.remove("open");
+    });
+    $("sendTelegramButton").addEventListener("click", () => {
+      const message = $("telegramMessage").value.trim();
+      if (!message) {
+        $("telegramMessage").focus();
+        $("telegramMessage").placeholder = "Сначала напиши сообщение ♡";
+        return;
+      }
+      const username = CONFIG.telegramUsername.replace(/^@/, "");
+      const telegramUrl = `https://t.me/${username}?text=${encodeURIComponent(message)}`;
+      window.location.href = telegramUrl;
+    });
+
+    // Лёгкие искорки появляются при нажатии и касании.
+    document.addEventListener("pointerdown", (event) => {
+      const sparkle = document.createElement("span");
+      sparkle.className = "sparkle";
+      sparkle.textContent = ["✦", "♡", "✧", "✿"][Math.floor(Math.random() * 4)];
+      sparkle.style.left = event.clientX + "px";
+      sparkle.style.top = event.clientY + "px";
+      sparkle.style.fontSize = (12 + Math.random() * 13) + "px";
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1600);
+    });
+  </script>
+</body>
+</html>
